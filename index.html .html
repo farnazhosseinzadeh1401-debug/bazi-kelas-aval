@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7c5ce7"><title>بازی‌خانه ریاضی کلاس اول</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(135deg,#d9f4ff,#fff0d9 55%,#f4e3ff);color:#29304b;min-height:100vh;padding:18px}.wrap{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pill{background:#fff;border-radius:20px;padding:9px 15px;box-shadow:0 4px 12px #64748b22;font-weight:800}.hero,.panel{background:#ffffffed;border:3px solid #fff;border-radius:28px;padding:22px;margin-top:16px;box-shadow:0 12px 30px #65728a22;text-align:center}.mascot{font-size:76px;filter:drop-shadow(0 6px 3px #aaa);animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-8px)}}h1{font-size:clamp(24px,6vw,36px);margin:8px 0;color:#6946c6}.sub{color:#65708b}.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#35c7a2,#7c5ce7);transition:.3s}.question{font-size:clamp(23px,6vw,32px);font-weight:900;margin:22px 0}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.answer,button{font:inherit;border:0;border-radius:18px;padding:15px;background:#f0eaff;color:#4e3697;font-size:23px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #d5c8f4}.answer:active,button:active{transform:translateY(3px);box-shadow:none}.answer.correct{background:#d9f8e9;color:#137a4d}.answer.wrong{background:#ffe0e0;color:#a52d40}.feedback{min-height:38px;font-weight:800;font-size:19px;margin:14px}.primary{background:#7254d8;color:white;box-shadow:0 4px 0 #4e35a7}.hidden{display:none}.stars{font-size:30px;color:#ffb800}.small{font-size:14px;color:#748098}.review{text-align:right;line-height:2}.review li{margin:8px 0}.footer{margin:18px;text-align:center;font-size:13px;color:#68738a}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="pill">🌈 بازی‌خانه ریاضی</div><div class="pill" id="score">⭐ امتیاز: ۰</div><div class="pill" id="count">پرسش ۱ از ۱۲</div></div>
+<section class="hero"><div class="mascot">🤖</div><h1>ماجراجویی در دنیای ریاضی</h1><div class="sub">سلام قهرمان کوچولو! آماده‌ای بازی کنیم؟</div><button class="primary" id="start">شروع بازی 🎮</button></section>
+<section class="panel hidden" id="game"><div class="progress"><div class="bar" id="bar"></div></div><div class="stars" id="stars">☆ ☆ ☆</div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="primary hidden" id="next">پرسش بعدی ←</button></section>
+<section class="panel hidden" id="result"><div class="mascot">🏆</div><h1>آفرین قهرمان ریاضی!</h1><div class="question" id="finalscore"></div><p id="message"></p><h3>مرور پاسخ‌ها</h3><ol class="review" id="review"></ol><button class="primary" onclick="location.reload()">دوباره بازی کنیم 🔁</button></section>
+<div class="footer">ویژه دانش‌آموزان پایه اول ابتدایی 💛</div></main>
+<script>
+const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const qs=[
+{q:'بعد از عدد ۴ چه عددی می‌آید؟',a:['۳','۵','۶','۲'],c:1},
+{q:'کدام گروه ۶ تا ستاره دارد؟',a:['⭐⭐⭐⭐','⭐⭐⭐⭐⭐','⭐⭐⭐⭐⭐⭐','⭐⭐⭐'],c:2},
+{q:'۳ + ۲ چند می‌شود؟',a:['۴','۵','۶','۳'],c:1},
+{q:'۷ − ۳ چند می‌شود؟',a:['۳','۵','۴','۶'],c:2},
+{q:'کدام عدد بزرگ‌تر است؟',a:['۴','۸','۲','۵'],c:1},
+{q:'جای خالی را پیدا کن: ۲، ۴، ۶، ...',a:['۷','۸','۹','۵'],c:1},
+{q:'شکل توپ بیشتر شبیه کدام است؟',a:['مربع','مثلث','دایره','مستطیل'],c:2},
+{q:'مثلث چند ضلع دارد؟',a:['۲','۳','۴','۵'],c:1},
+{q:'۱۰ یکی چند تا ده‌تایی است؟',a:['۱','۲','۵','۱۰'],c:0},
+{q:'۵ + ۴ چند می‌شود؟',a:['۸','۹','۱۰','۷'],c:1},
+{q:'کدام عدد بین ۶ و ۸ است؟',a:['۵','۹','۷','۱۰'],c:2},
+{q:'اگر ۸ مداد داشته باشیم و ۲ تا بدهیم، چند تا می‌ماند؟',a:['۵','۶','۷','۴'],c:1}
+];
+let i=0,score=0,done=false,wrong=[];const $=id=>document.getElementById(id);
+function say(ok){try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=ok?660:220;g.gain.value=.08;o.start();o.stop(ctx.currentTime+.16)}catch(e){}}
+$('start').onclick=()=>{$('game').classList.remove('hidden');$('start').classList.add('hidden');show()};
+function show(){done=false;$('count').textContent=`پرسش ${fa(i+1)} از ${fa(qs.length)}`;$('bar').style.width=(i/qs.length*100)+'%';$('question').textContent=qs[i].q;$('feedback').textContent='';$('next').classList.add('hidden');$('answers').innerHTML='';qs[i].a.forEach((v,j)=>{let b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>choose(j,b);$('answers').appendChild(b)});$('stars').textContent='⭐ '.repeat(Math.min(3,Math.floor(score/3)))+'☆ '.repeat(3-Math.min(3,Math.floor(score/3)))}
+function choose(j,btn){if(done)return;done=true;let q=qs[i],buttons=[...$('answers').children];buttons.forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add('correct')});if(j===q.c){score++;$('feedback').textContent='آفرین! پاسخ درست بود 👏';say(true)}else{btn.classList.add('wrong');$('feedback').textContent='اشکالی نداره؛ با هم یاد می‌گیریم 🌱';wrong.push({q:q.q,y:q.a[j],c:q.a[q.c]});say(false)}$('score').textContent='⭐ امتیاز: '+fa(score);$('next').textContent=i===qs.length-1?'دیدن نتیجه 🏆':'پرسش بعدی ←';$('next').classList.remove('hidden')}
+$('next').onclick=()=>{i++;if(i<qs.length)show();else finish()};
+function finish(){$('game').classList.add('hidden');$('result').classList.remove('hidden');$('finalscore').textContent=`${fa(score)} از ${fa(qs.length)} پاسخ درست`; $('message').textContent=score>=10?'تو یک ستاره درخشان ریاضی هستی! 🌟':'تلاشت عالی بود؛ با تمرین هر روز بهتر می‌شوی! 💛';$('review').innerHTML=wrong.length?wrong.map(x=>`<li><b>${x.q}</b><br>پاسخ تو: ${x.y} | پاسخ درست: <b>${x.c}</b></li>`).join(''):'همه پاسخ‌ها درست بود! هیچ پاسخ اشتباهی نداشتی 🎉'}
+</script></body></html>
